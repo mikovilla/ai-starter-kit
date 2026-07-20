@@ -31,6 +31,34 @@ Each template ships with its own `requirements.txt` — install those separately
 
 More templates will be added as the project grows.
 
+## Development
+
+To set up a local environment for running the test suite:
+
+```powershell
+# Windows
+powershell -ExecutionPolicy Bypass -File .\scripts\bootstrap.ps1
+```
+
+```bash
+# macOS/Linux
+./scripts/bootstrap.sh
+```
+
+This creates a `.venv`, installs the package in editable mode, and pulls in dev/test dependencies (`click`, `nltk`, `pytest`). Then activate it and run the tests:
+
+```powershell
+# Windows
+. .\.venv\Scripts\Activate.ps1
+pytest -v
+```
+
+```bash
+# macOS/Linux
+source .venv/bin/activate
+pytest -v
+```
+
 ## Contributing
 
 New templates are welcome. Add a folder under `src/ai_starter_kit/templates/<name>/` with a `main.py` and `requirements.txt`, then open a PR.
