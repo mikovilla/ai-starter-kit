@@ -1,6 +1,6 @@
 # ai-starter-kit
 
-Boilerplates for learning and starting machine learning / deep learning projects. Pick a template, copy it, run it.
+Importable modules for learning and starting machine learning / deep learning projects. Install it, import what you need.
 
 ## Install
 
@@ -8,28 +8,30 @@ Boilerplates for learning and starting machine learning / deep learning projects
 pip install ai-starter-kit
 ```
 
-## Usage
+## Available modules
 
-```bash
-# See available templates
-ai-starter-kit list
-
-# Copy a template into the current directory
-ai-starter-kit new text_processing
-
-# Copy into a specific folder
-ai-starter-kit new text_processing --dest ./my-project
-```
-
-Each template ships with its own `requirements.txt` — install those separately once you've copied a template, since they aren't bundled as dependencies of ai-starter-kit itself.
-
-## Available templates
-
-| Template | Description |
+| Module | Description |
 |---|---|
-| `text_processing` | Chains common NLP preprocessing steps (noise/punctuation removal, tokenization, stopword removal, stemming, lemmatization) behind a fluent `TextProcessor` API using NLTK. |
+| `ask.text` | Chains common NLP preprocessing steps (noise/punctuation removal, tokenization, stopword removal, stemming, lemmatization) behind a fluent `TextProcessor` API using NLTK. |
 
-More templates will be added as the project grows.
+More modules will be added as the project grows.
+
+### Text Processing
+
+```python
+from ask.text import TextProcessor, PartOfSpeech
+
+processor = (
+    TextProcessor(["Running, runners ran quickly through the running trails."])
+    .to_lowercase()
+    .remove_noise()
+    .remove_punctuation()
+    .tokenize()
+    .remove_stopwords()
+    .lemmatize(pos=PartOfSpeech.Verb)
+    .reset_from_tokens()
+)
+```
 
 ## Development
 
@@ -45,7 +47,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\bootstrap.ps1
 ./scripts/bootstrap.sh
 ```
 
-This creates a `.venv`, installs the package in editable mode, and pulls in dev/test dependencies (`click`, `nltk`, `pytest`). Then activate it and run the tests:
+This creates a `.venv`, installs the package in editable mode, and pulls in dev/test dependencies (`nltk`, `pytest`). Then activate it and run the tests:
 
 ```powershell
 # Windows
@@ -61,7 +63,7 @@ pytest -v
 
 ## Contributing
 
-New templates are welcome. Add a folder under `src/ai_starter_kit/templates/<name>/` with a `main.py` and `requirements.txt`, then open a PR.
+New modules are welcome. Add a package under `src/ask/<name>/`, cover it with tests, then open a PR.
 
 ## License
 

@@ -1,32 +1,16 @@
-import importlib.util
-import sys
-from pathlib import Path
-
 import pytest
-
-TEMPLATE_MAIN = (
-    Path(__file__).resolve().parents[1]
-    / "src"
-    / "ai_starter_kit"
-    / "templates"
-    / "text_processing"
-    / "main.py"
-)
 
 
 @pytest.fixture(scope="module")
 def text_processing_module():
-    """Load the text_processing template as a module, skipping if nltk (or its data) is unavailable."""
+    """The importable ask.text module, skipping if nltk (or its data) is unavailable."""
     nltk = pytest.importorskip("nltk")
     try:
         nltk.data.find("corpora/stopwords")
     except LookupError:
         pytest.skip("nltk 'stopwords' corpus not downloaded in this environment")
 
-    spec = importlib.util.spec_from_file_location("text_processing_main", TEMPLATE_MAIN)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules["text_processing_main"] = module
-    spec.loader.exec_module(module)
+    import ask.text as module
     return module
 
 

@@ -8,8 +8,6 @@ if (-not (Test-Path ".venv")) {
 }
 
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install click
-.\.venv\Scripts\python.exe -m pip install nltk
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 
 Write-Host "`nDone. Activate with: .\.venv\Scripts\Activate.ps1"

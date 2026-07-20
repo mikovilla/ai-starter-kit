@@ -8,8 +8,6 @@ if [ ! -d ".venv" ]; then
 fi
 
 ./.venv/bin/python -m pip install --upgrade pip
-./.venv/bin/python -m pip install click
-./.venv/bin/python -m pip install nltk
 ./.venv/bin/python -m pip install -e ".[dev]"
 
 echo

@@ -1,9 +1,4 @@
-"""
-Boilerplate that chains NLP preprocessing steps into a single readable line.
-
-Install: pip install -r requirements.txt
-Run:     python main.py
-"""
+"""Chains NLP preprocessing steps into a single readable line."""
 import re
 import string
 import nltk
@@ -107,29 +102,3 @@ class TextProcessor:
 
     def __repr__(self):
         return f"TextProcessor({len(self.sentences)} sentences, {len(self.tokens)} tokenized)"
-
-
-def main():
-    raw = [
-        "Check out <b>this</b> amazing offer at https://example.com!! Call 12345 now.",
-        "Running, runners ran quickly through the running trails.",
-    ]
-
-    processor = (
-        TextProcessor(raw)
-        .to_lowercase()
-        .remove_noise()
-        .remove_punctuation()
-        .tokenize()
-        .remove_stopwords()
-        .lemmatize(pos=PartOfSpeech.Verb)
-        .reset_from_tokens()
-    )
-
-    print(processor)
-    for sentence in processor.sentences:
-        print(f"  -> {sentence}")
-
-
-if __name__ == "__main__":
-    main()
