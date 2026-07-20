@@ -25,6 +25,7 @@ class TextProcessor:
         self.stop_words = set(stopwords.words(lang))
         self.sentences = list(sentences) if sentences is not None else []
         self.tokens = []
+        self._original_sentences = list(self.sentences)
 
     @staticmethod
     def _ensure_nltk_data():
@@ -96,8 +97,9 @@ class TextProcessor:
         if not self.tokens:
             raise ValueError("No tokens found. Call .tokenize() before this method.")
 
-    def reset_from_tokens(self):
-        self.sentences = [" ".join(sent) for sent in self.tokens]
+    def reset(self):
+        self.sentences = list(self._original_sentences)
+        self.tokens = []
         return self
 
     def __repr__(self):

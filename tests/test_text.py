@@ -44,11 +44,13 @@ def test_require_tokens_raises_before_tokenize(text_processing_module):
         tp.remove_stopwords()
 
 
-def test_reset_from_tokens(text_processing_module):
-    tp = text_processing_module.TextProcessor(auto_download=False)
-    tp.tokens = [["hello", "world"], ["foo", "bar"]]
-    tp.reset_from_tokens()
-    assert tp.sentences == ["hello world", "foo bar"]
+def test_reset(text_processing_module):
+    tp = text_processing_module.TextProcessor(["Hello World"], auto_download=False)
+    tp.to_lowercase().remove_punctuation()
+    tp.tokens = [["hello", "world"]]
+    tp.reset()
+    assert tp.sentences == ["Hello World"]
+    assert tp.tokens == []
 
 
 def test_repr(text_processing_module):

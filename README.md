@@ -29,8 +29,9 @@ processor = (
     .tokenize()
     .remove_stopwords()
     .lemmatize(pos=PartOfSpeech.Verb)
-    .reset_from_tokens()
 )
+
+print(processor.tokens)
 ```
 
 ## Development
