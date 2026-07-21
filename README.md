@@ -1,5 +1,7 @@
 # ai-starter-kit
 
+[![PyPI](https://img.shields.io/pypi/v/ai-starter-kit.svg)](https://pypi.org/project/ai-starter-kit/)
+
 Importable boilerplate for machine learning / deep learning projects — reusable code wrapped around common libraries (like NLTK) so you don't have to rewrite the same setup every time. Install it, import what you need.
 
 ## Install
