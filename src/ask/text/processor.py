@@ -42,14 +42,17 @@ class TextProcessor:
                 nltk.download(resource, quiet=True)
 
     def tokenize(self):
+        """Split each sentence into a list of word tokens."""
         self.tokens = [word_tokenize(s) for s in self.sentences]
         return self
 
     def to_lowercase(self):
+        """Lowercase every sentence."""
         self.sentences = [s.lower() for s in self.sentences]
         return self
 
     def remove_noise(self, html=True, urls=True, numbers=True, special_chars=True):
+        """Strip HTML tags, URLs, digits, and/or non-letter characters from each sentence."""
         cleaned = []
         for s in self.sentences:
             if html:
@@ -66,11 +69,13 @@ class TextProcessor:
         return self
 
     def remove_punctuation(self):
+        """Strip punctuation from each sentence."""
         translator = str.maketrans("", "", string.punctuation)
         self.sentences = [s.translate(translator) for s in self.sentences]
         return self
 
     def remove_stopwords(self):
+        """Drop common stopwords (e.g. "the", "a") from each token list."""
         self._require_tokens()
         self.tokens = [
             [t for t in sent if t.lower() not in self.stop_words]
@@ -79,6 +84,7 @@ class TextProcessor:
         return self
 
     def stem(self):
+        """Reduce each token to its word stem (Porter stemmer)."""
         self._require_tokens()
         self.tokens = [
             [self.stemmer.stem(t) for t in sent] for sent in self.tokens
@@ -86,6 +92,7 @@ class TextProcessor:
         return self
 
     def lemmatize(self, pos: "PartOfSpeech" = PartOfSpeech.Verb):
+        """Reduce each token to its dictionary form for the given part of speech."""
         self._require_tokens()
         self.tokens = [
             [self.lemmatizer.lemmatize(t, pos=pos.value) for t in sent]
@@ -98,6 +105,7 @@ class TextProcessor:
             raise ValueError("No tokens found. Call .tokenize() before this method.")
 
     def reset(self):
+        """Restore .sentences to the original constructor input and clear .tokens."""
         self.sentences = list(self._original_sentences)
         self.tokens = []
         return self
