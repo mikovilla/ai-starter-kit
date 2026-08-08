@@ -17,6 +17,7 @@ Some modules need extra dependencies beyond the core install — see each module
 | Module | Description |
 |---|---|
 | [`ask.text`](https://github.com/mikovilla/ai-starter-kit/blob/main/src/ask/text/README.md) | NLP preprocessing and description: `TextProcessor` chains lowercasing, noise/punctuation removal, tokenization, stopword removal, stemming, and lemmatization via NLTK. `PosAnalyzer` (spaCy) and `NgramModel` (NLTK) describe text instead of transforming it — POS tagging, morphology, and N-gram modeling as pandas DataFrames. |
+| [`ask.image`](https://github.com/mikovilla/ai-starter-kit/blob/main/src/ask/image/README.md) | Synthetic grayscale test-image generation: `SyntheticImageGenerator` builds a reproducible six-image complexity gradient (flat, sharp-edged, smooth, textured, noisy, mixed) plus an FFT/DWT localization pair, one image at a time or all at once, from fully configurable recipes. |
 
 *More modules will be added as the project grows.*
 
