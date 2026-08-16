@@ -6,10 +6,16 @@ NLP preprocessing and description, built on NLTK (and optionally spaCy).
 pip install ai-starter-kit
 ```
 
-`PosAnalyzer` and `NgramModel` (below) additionally need pandas and spaCy, which ship as an optional extra:
+`PosAnalyzer`, `NgramModel`, and `CodeSwitchAnalyzer.stats()` (below) additionally need pandas and/or spaCy, which ship as an optional extra:
 
 ```bash
 pip install "ai-starter-kit[analysis]"
+```
+
+`SocialTextPreprocessor` (below) additionally needs `emoji`, `wordfreq`, and `stopwordsiso`, which ship as another optional extra:
+
+```bash
+pip install "ai-starter-kit[social]"
 ```
 
 ## Text Processing
@@ -64,6 +70,55 @@ print(tp.tokens)
 | `reset()` | both | Restores `.sentences` to the original constructor input and clears `.tokens`. |
 
 `PartOfSpeech` is an enum with `Noun`, `Verb`, `Adjective`, and `Adverb` — pass one to `lemmatize(pos=...)` to control how words are reduced.
+
+## Social-Media Text
+
+`SocialTextPreprocessor` subclasses `TextProcessor`, adding cleanup steps for noisy, code-switched (Filipino/English) social-media text — the kind full of URLs, @mentions, #hashtags, emoji, letter elongation ("omgggg"), leetspeak ("u", "4ever"), and irregular casing:
+
+```python
+from ask.text import SocialTextPreprocessor
+
+sp = SocialTextPreprocessor([
+    "oRder ko pa noong last month d pa rin dumating hanggang ngayon... "
+    "4ever #latedelivery @courierph Wer IS IT",
+])
+
+sp.remove_urls_mentions_hashtags().remove_emoji_emoticons() \
+  .normalize_elongation().normalize_slang().normalize_casing()
+
+print(sp.sentences[0])
+# order ko pa noong last month d pa rin dumating hanggang ngayon. forever where IS IT
+```
+
+| Method | Operates on | Description |
+|---|---|---|
+| `remove_urls_mentions_hashtags(urls=True, mentions=True, hashtags=True)` | `.sentences` | Strips URLs, @mentions, and/or #hashtags as whole tokens — unlike `remove_noise()`, which only strips punctuation from within them. |
+| `remove_emoji_emoticons()` | `.sentences` | Strips emoji and text emoticons (e.g. ":)", ":D"). Needs the `emoji` package. |
+| `normalize_elongation()` | `.sentences` | Squeezes repeated-letter runs (e.g. "omgggg", "HAHAHAHA") down to whichever of a mild or aggressive squeeze is the more recognized word in `.elongation_languages`, per `wordfreq`. Needs the `wordfreq` package. |
+| `normalize_slang()` | `.sentences` | Expands shorthand/leetspeak (e.g. "u" → "you", "4ever" → "forever") via `.slang`. |
+| `normalize_casing()` | `.sentences` | Collapses immediate word repetition ("very very"), repeated punctuation ("!!!"), and lowercases irregular capitalization (e.g. "oRder"). |
+
+Plus everything inherited from `TextProcessor` (`tokenize()`, `remove_stopwords()`, `stem()`, `lemmatize()`, `reset()`, ...).
+
+The constructor accepts `slang` (a dict merged over the built-in shorthand table), `extra_stopword_languages` (default `("tl",)` — additional [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) language codes whose stopwords, via `stopwordsiso`, get folded into `.stop_words` alongside the base `lang`), and `elongation_languages` (default `("en", "fil")` — the languages `normalize_elongation()` checks word recognizability against).
+
+`CodeSwitchAnalyzer` estimates how much of each text's vocabulary is common English vs. something else (e.g. Filipino), as a rough code-switching signal:
+
+```python
+from ask.text import CodeSwitchAnalyzer
+
+analyzer = CodeSwitchAnalyzer([
+    "sobrang bagal ng serbisyo dito ngayon",
+    "order ko pa noong last month forever where is it",
+])
+
+print(analyzer.stats().to_string(index=False))
+#                                    text  total_tokens  english_tokens  english_ratio  code_switched
+#  sobrang bagal ng serbisyo dito ngayon             6               0          0.000          False
+# order ko pa noong last month forever...             9               6          0.667           True
+```
+
+It builds a reference vocabulary from the `vocabulary_size` most frequent words in the NLTK Brown corpus plus NLTK's English stopwords (configurable via `extra_vocabulary` and `drop_vocabulary`), then reports what share of each text's alphabetic tokens fall in it — texts with a ratio strictly between 0 and 1 are flagged `code_switched`. `.stats()` needs pandas; building the analyzer itself only needs nltk.
 
 ## Analysis
 

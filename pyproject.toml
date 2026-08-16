@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ai-starter-kit"
-version = "0.5.0"
+version = "0.6.0"
 description = "Importable modules for learning machine learning and deep learning."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -34,11 +34,19 @@ image = [
     "numpy>=1.24",
     "matplotlib>=3.7",
 ]
+social = [
+    "emoji>=2.0",
+    "wordfreq>=3.0",
+    "stopwordsiso>=0.6",
+]
 dev = [
     "pytest>=8.0",
     "pandas>=2.0",
     "numpy>=1.24",
     "matplotlib>=3.7",
+    "emoji>=2.0",
+    "wordfreq>=3.0",
+    "stopwordsiso>=0.6",
 ]
 
 [project.urls]
